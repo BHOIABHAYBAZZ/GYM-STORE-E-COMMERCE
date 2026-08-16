@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { getProducts } from "../data/products";
 import { useParams, Link } from "react-router-dom";
-import axios from "axios";
 import "../styles/Category.css";
 
 export default function Cat() {
@@ -13,7 +13,7 @@ export default function Cat() {
   useEffect(() => {
     async function fetchData() {
       try {
-        const response = await axios.get(`http://localhost:3004/${category}`);
+        const response = await Promise.resolve({ data: getProducts(category) });
         setProducts(response.data);
       } catch (err) {
         console.log(err);

@@ -1,6 +1,6 @@
 import React from 'react'
 import Hero from '../components/Hero'
-import Baner from '../components/baner'
+import Baner from '../components/Baner'
 import OfferSection from '../components/OfferSection'
 import Product from '../components/product'
 import Menswear from '../components/Menswear'

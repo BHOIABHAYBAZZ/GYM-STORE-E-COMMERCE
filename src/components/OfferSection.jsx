@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import { getProducts } from "../data/products";
 import { Link } from "react-router-dom";
 import "../styles/OfferSection.css";
 
@@ -7,8 +7,7 @@ export default function OfferSection() {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    axios
-      .get("http://localhost:3004/data")
+    Promise.resolve({ data: getProducts("data") })
       .then((res) => {
         setProducts(res.data.slice(0, 3));
       })

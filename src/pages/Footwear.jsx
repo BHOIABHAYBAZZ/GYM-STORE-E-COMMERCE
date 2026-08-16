@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import axios from "axios";
+import { getProducts } from "../data/products";
 import { Link } from "react-router-dom";
 import '../styles/Womanwear.css'
 import shoes from "../assets/Video/shoes.mp4"
@@ -9,8 +9,7 @@ export default function Footwear() {
    const control=useRef()
 
   useEffect(() => {
-    axios
-      .get("http://localhost:3004/footwear-gym")
+    Promise.resolve({ data: getProducts("footwear-gym") })
       .then((res) => setProducts(res.data))
       .catch((err) => console.log(err));
   }, []);

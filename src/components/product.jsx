@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import { getProducts } from "../data/products";
 import { Link } from "react-router-dom";
 import "../styles/Product.css";
 
@@ -9,7 +9,7 @@ export default function Product() {
   useEffect(() => {
     async function fetchData() {
       try {
-        const response = await axios.get("http://localhost:3004/data");
+        const response = await Promise.resolve({ data: getProducts("data") });
         setProducts(response.data);
       } catch (error) {
         console.log(error);

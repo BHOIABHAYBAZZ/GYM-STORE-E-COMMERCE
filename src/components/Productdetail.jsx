@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
+import { getProduct } from "../data/products";
 import { useNavigate, useParams } from "react-router-dom";
-import axios from "axios";
 import { useDispatch } from "react-redux";
 import { myAction } from "../Redux/Action";
 import "../styles/Productdetail.css";
@@ -20,9 +20,7 @@ export default function Productdetail() {
 
   const fetchData = async () => {
     try {
-      const res = await axios.get(
-        `http://localhost:3004/${category}/${id}`
-      );
+      const res = { data: getProduct(category, id) };
       setState(res.data);
     } catch (error) {
       console.log(error);
